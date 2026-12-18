@@ -1,0 +1,16 @@
+{
+  // Type-check with the example app's dependencies: `npm run typecheck` (run `npm install` in example/ first).
+  "compilerOptions": {
+    "strict": true,
+    "jsx": "react-jsx",
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": { "*": ["example/node_modules/@types/*", "example/node_modules/*"] },
+    "typeRoots": ["example/node_modules/@types"]
+  },
+  "include": ["src"]
+}

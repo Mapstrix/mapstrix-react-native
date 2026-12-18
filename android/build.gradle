@@ -1,0 +1,26 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.mapstrix'
+version = '0.1.0'
+
+// The Mapstrix Android SDK ships inside this package (android/maven). The config plugin adds the same
+// repository to the app, which is where Gradle resolves it from.
+repositories {
+  maven { url = uri("${projectDir}/maven") }
+  mavenCentral()
+}
+
+android {
+  namespace "com.mapstrix.reactnative.navigation"
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+  }
+}
+
+dependencies {
+  implementation 'com.mapstrix:mapstrix-navigation:0.1.0'
+}

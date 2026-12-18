@@ -1,0 +1,46 @@
+{
+  "name": "@mapstrix/react-native-navigation",
+  "version": "0.3.0",
+  "description": "Maps and turn-by-turn navigation for React Native on Mapstrix. MapView in the shape of @rnmapbox/maps; navigation with the same props and events as @pawan-pk/react-native-mapbox-navigation.",
+  "main": "src/index.tsx",
+  "types": "src/index.tsx",
+  "react-native": "src/index.tsx",
+  "files": [
+    "src",
+    "android/build.gradle",
+    "android/src",
+    "android/maven",
+    "ios/*.swift",
+    "ios/*.podspec",
+    "ios/MapstrixSDK",
+    "plugin",
+    "app.plugin.js",
+    "expo-module.config.json",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build:android-sdk": "node scripts/build-android-sdk.mjs",
+    "typecheck": "example/node_modules/.bin/tsc --noEmit",
+    "build:ios-sdk": "node scripts/build-ios-sdk.mjs",
+    "prepack": "node scripts/build-android-sdk.mjs && node scripts/build-ios-sdk.mjs"
+  },
+  "license": "Apache-2.0",
+  "peerDependencies": {
+    "expo": ">=53",
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.0",
+    "expo": "~54.0.33",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "typescript": "~5.9.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mapstrix/mapstrix-react-native.git"
+  },
+  "homepage": "https://mapstrix.com/docs/react-native"
+}

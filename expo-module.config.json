@@ -1,0 +1,18 @@
+{
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "android": {
+    "modules": [
+      "com.mapstrix.reactnative.navigation.MapstrixNavigationModule",
+      "com.mapstrix.reactnative.navigation.MapstrixMapsModule"
+    ]
+  },
+  "apple": {
+    "modules": [
+      "MapstrixNavigationModule",
+      "MapstrixMapsModule"
+    ]
+  }
+}

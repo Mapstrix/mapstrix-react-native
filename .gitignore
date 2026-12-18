@@ -1,0 +1,12 @@
+node_modules/
+android/maven/
+android/build/
+example/android/
+example/ios/
+example/node_modules/
+example/.expo/
+example/.env
+example/.packs/
+*.tgz
+ios/MapstrixSDK/
+example/ios/build/

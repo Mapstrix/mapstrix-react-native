@@ -1,0 +1,21 @@
+{
+  "name": "mapstrix-navigation-example",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "pack-sdk": "cd .. && npm pack --pack-destination example/.packs && cd example && npm install ./.packs/mapstrix-react-native-navigation-0.3.0.tgz",
+    "android": "expo run:android",
+    "ios": "expo run:ios"
+  },
+  "dependencies": {
+    "@mapstrix/react-native-navigation": "file:.packs/mapstrix-react-native-navigation-0.3.0.tgz",
+    "expo": "~54.0.33",
+    "react": "19.1.0",
+    "react-native": "0.81.5"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.0",
+    "typescript": "~5.9.2"
+  }
+}
