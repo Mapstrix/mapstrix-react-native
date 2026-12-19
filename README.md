@@ -1,12 +1,26 @@
-# @mapstrix/react-native-navigation
+<p align="center"><a href="https://mapstrix.com"><img src="docs/banner.png" alt="Mapstrix React Native SDK" width="100%"></a></p>
+
+[![License](https://img.shields.io/badge/license-Apache--2.0-4b2fd0)](LICENSE)
+[![Expo](https://img.shields.io/badge/Expo-53+-4b2fd0)](https://mapstrix.com/docs/react-native)
+[![platforms](https://img.shields.io/badge/platforms-iOS_%7C_Android-4b2fd0)](https://mapstrix.com/docs/react-native)
+[![Release](https://img.shields.io/github/v/release/Mapstrix/mapstrix-react-native?color=4b2fd0)](https://github.com/Mapstrix/mapstrix-react-native/releases)
+
+The Mapstrix React Native SDK adds maps and voice-guided turn-by-turn navigation to Expo and React Native apps in the United
+Kingdom. Navigation takes the same props and events as `@pawan-pk/react-native-mapbox-navigation`, and the map components
+follow `@rnmapbox/maps`, so switching is mostly a change of imports and a token.
+
+**[Documentation](https://mapstrix.com/docs/react-native)** · **[Quickstart](https://mapstrix.com/docs/quickstart)** · **[Get a free token](https://mapstrix.com/portal/login)** · **[Pricing](https://mapstrix.com/pricing)**
 
 <p align="center"><img src="docs/navigation.gif" width="230" alt="Simulated drive in central London: search, route choice, then turn-by-turn navigation"><br><sub>Simulated drive, sped up. Map data © OpenStreetMap contributors.</sub></p>
 
-Maps and full-screen turn-by-turn navigation for React Native (Expo), on the Mapstrix API. Navigation takes the same
-props and events as `@pawan-pk/react-native-mapbox-navigation`, so switching is an import change plus a token. The map
-(`MapView`, `Camera`, `ShapeSource`, layers) follows the API of `@rnmapbox/maps`.
+## Features
 
-Android and iOS (Expo SDK 54 / React Native 0.81 tested). Both platforms wrap Mapstrix's native SDKs.
+- Full-screen navigation in one component: banners, voice, route line and arrival time
+- Automatic rerouting, and guidance that continues with the screen locked
+- Up to 100 points per route (Mapbox allows 25)
+- `MapView`, `Camera`, `ShapeSource` and layers for your own maps, with offline map areas
+- Built on the native [iOS](https://github.com/Mapstrix/mapstrix-ios) and [Android](https://github.com/Mapstrix/mapstrix-android) SDKs, which are included
+- An Expo config plugin that does the native setup
 
 ## Install
 
@@ -14,9 +28,7 @@ Android and iOS (Expo SDK 54 / React Native 0.81 tested). Both platforms wrap Ma
 npm install https://github.com/mapstrix/mapstrix-react-native/releases/download/v0.3.0/mapstrix-react-native-navigation-0.3.0.tgz
 ```
 
-The npm registry release is coming soon. The tarball bundles the native Android and iOS SDKs.
-
-`app.config.js`:
+A release on npm is coming. Then add the plugin to `app.config.js`:
 
 ```js
 plugins: [
@@ -27,19 +39,9 @@ plugins: [
 Options: `accessToken` (falls back to `EXPO_PUBLIC_MAPSTRIX_ACCESS_TOKEN`), `baseUrl` (falls back to
 `EXPO_PUBLIC_MAPSTRIX_BASE_URL`, then the Mapstrix API). Then `npx expo prebuild` / `npx expo run:android`.
 
-Android: the plugin adds the bundled Android SDK repository (`android/maven` in this package) to the app's Gradle
-build, writes the token and base URL as string resources, and adds the location permissions. The SDK's manifest
-adds a location foreground service that keeps guidance running in the background, with an ongoing notification
-(next instruction and ETA). Ask for `POST_NOTIFICATIONS` at runtime on Android 13+ to show it, and fill in Play
-Console's foreground service declaration (location, navigation).
+Tested with Expo SDK 54 and React Native 0.81. It has native code, so it doesn't run in Expo Go.
 
-iOS: the pod `MapstrixReactNative` compiles the iOS SDK's sources (`ios/MapstrixSDK`, copied from `sdk/ios`) with
-MapLibre from CocoaPods. The plugin sets `MapstrixAccessToken` / `MapstrixBaseURL`, `NSLocationWhenInUseUsageDescription`
-(the `locationUsageDescription` option sets it when Info.plist has none yet), the `audio` background mode for voice prompts and the
-`location` background mode for guidance with the screen locked (`backgroundLocation: false` leaves it out).
-Apps built with Xcode 27 must adopt the UIScene life cycle to launch on iOS 27 (Expo 54's template does not).
-
-## Use
+## Navigation
 
 ```tsx
 import MapstrixNavigation from '@mapstrix/react-native-navigation';
@@ -60,9 +62,7 @@ import MapstrixNavigation from '@mapstrix/react-native-navigation';
 />
 ```
 
-Up to about 100 waypoints (Mapbox allows 25).
-
-### Map
+## Maps
 
 ```tsx
 import { Camera, LineLayer, MapView, ShapeSource, StyleURL, UserLocation } from '@mapstrix/react-native-navigation';
@@ -82,6 +82,21 @@ stops, `defaultSettings`, bounds, follow user, ref `setCamera` / `fitBounds` / `
 style props, expressions, filters, zoom range, `belowLayerID` / `aboveLayerID`) and `Mapstrix.setAccessToken`. Not yet:
 vector and raster sources, images, marker views. `offlineManager` downloads map areas. Coordinates are `[longitude, latitude]`.
 
+<details>
+<summary><b>What the plugin sets up</b></summary>
+
+**Android:** adds the Android SDK that comes with this package to your Gradle build, saves the token and base URL as string
+resources, and adds the location permissions. A location foreground service keeps guidance running in the background, with a
+notification that shows the next instruction and arrival time. Ask for `POST_NOTIFICATIONS` at runtime on Android 13 and later to
+show it, and fill in the foreground service declaration (location, navigation) in Play Console.
+
+**iOS:** sets the token and base URL, a location permission message if you have none (`locationUsageDescription` changes it), the
+`audio` background mode for voice, and the `location` background mode for guidance with the screen locked
+(`backgroundLocation: false` leaves it out). MapLibre comes from CocoaPods. Apps built with Xcode 27 must adopt the UIScene life
+cycle to launch on iOS 27, which Expo 54's template does not.
+
+</details>
+
 ## Migrating from `@pawan-pk/react-native-mapbox-navigation`
 
 1. Replace the import: `import MapboxNavigation from '@mapstrix/react-native-navigation'`.
@@ -100,7 +115,28 @@ vector and raster sources, images, marker views. `offlineManager` downloads map 
 
 Differences: no notification permission prompt (the app asks for it; see Android above). `onArrive` fires for each stop (`separatesLegs: true`) and for the destination.
 
-## Develop
+There is a [step-by-step migration guide](https://mapstrix.com/docs/migration/react-native) too.
+
+## Good to know
+
+- **Coverage:** the United Kingdom only. Requests elsewhere return no route.
+- **No live traffic:** routes use typical road speeds.
+- **Attribution:** every map must show "© OpenStreetMap contributors". The SDK does this for you.
+- **Not yet:** lane guidance, marker views, raster sources and images.
+
+## Help and contributing
+
+Found a bug or missing something? [Open an issue](../../issues/new/choose). For account questions, email
+[support@mapstrix.com](mailto:support@mapstrix.com). Please report security problems
+[privately](https://github.com/Mapstrix/.github/blob/main/SECURITY.md). Before you send a pull request, read the
+[contributing guide](https://github.com/Mapstrix/.github/blob/main/CONTRIBUTING.md).
+
+## Licence
+
+[Apache-2.0](LICENSE). Maps are drawn by [MapLibre Native](https://github.com/maplibre/maplibre-native), used unmodified.
+Mapbox is a trademark of Mapbox, Inc. Mapstrix is not affiliated with Mapbox.
+
+## Build the SDK
 
 ```bash
 npm run build:android-sdk          # build ../android into android/maven
