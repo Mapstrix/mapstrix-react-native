@@ -15,7 +15,6 @@ Pod::Spec.new do |s|
   s.static_framework = true
 
   s.dependency 'ExpoModulesCore'
-  # Rendering: unmodified MapLibre Native (the SDK's Swift package uses 6.31; 6.30 is the newest pod).
   s.dependency 'MapLibre', '~> 6.30'
 
   # MapstrixSDK/ is the native iOS SDK, copied in by scripts/build-ios-sdk.mjs.

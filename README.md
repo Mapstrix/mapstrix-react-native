@@ -92,7 +92,7 @@ show it, and fill in the foreground service declaration (location, navigation) i
 
 **iOS:** sets the token and base URL, a location permission message if you have none (`locationUsageDescription` changes it), the
 `audio` background mode for voice, and the `location` background mode for guidance with the screen locked
-(`backgroundLocation: false` leaves it out). MapLibre comes from CocoaPods. Apps built with Xcode 27 must adopt the UIScene life
+(`backgroundLocation: false` leaves it out). Apps built with Xcode 27 must adopt the UIScene life
 cycle to launch on iOS 27, which Expo 54's template does not.
 
 </details>
@@ -133,7 +133,7 @@ Found a bug or missing something? [Open an issue](../../issues/new/choose). For 
 
 ## Licence
 
-[Apache-2.0](LICENSE). Maps are drawn by [MapLibre Native](https://github.com/maplibre/maplibre-native), used unmodified.
+[Apache-2.0](LICENSE). Third-party licences are in [NOTICE](NOTICE).
 Mapbox is a trademark of Mapbox, Inc. Mapstrix is not affiliated with Mapbox.
 
 ## Build the SDK

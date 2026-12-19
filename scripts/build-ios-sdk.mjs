@@ -6,7 +6,7 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-// The iOS SDK: $MAPSTRIX_IOS_SDK_DIR, else sdk/ios in the Mapstrix monorepo, else a sibling clone of mapstrix-ios.
+// The iOS SDK: $MAPSTRIX_IOS_SDK_DIR, else ../ios, else a sibling clone of mapstrix-ios.
 const sdkDir = process.env.MAPSTRIX_IOS_SDK_DIR ?? [join(root, '..', 'ios'), join(root, '..', 'mapstrix-ios')].find((d) => existsSync(join(d, 'Package.swift')));
 if (!sdkDir) throw new Error('iOS SDK not found: clone https://github.com/mapstrix/mapstrix-ios next to this repo or set MAPSTRIX_IOS_SDK_DIR');
 const sources = join(sdkDir, 'Sources');
