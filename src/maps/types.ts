@@ -111,7 +111,7 @@ export type MapViewProps = {
   /** A style URL: `StyleURL.Light`, `mapstrix://styles/...`, `mapbox://styles/...` (mapped to Mapstrix) or https. */
   styleURL?: string;
   compassEnabled?: boolean;
-  /** Show OpenStreetMap attribution (the ODbL requires it on any map). @default true */
+  /** Show the map data credit (its licence requires it on any map). @default true */
   attributionEnabled?: boolean;
   scrollEnabled?: boolean;
   zoomEnabled?: boolean;

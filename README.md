@@ -121,7 +121,7 @@ There is a [step-by-step migration guide](https://mapstrix.com/docs/migration/re
 
 - **Coverage:** the United Kingdom only. Requests elsewhere return no route.
 - **No live traffic:** routes use typical road speeds.
-- **Attribution:** every map must show "© OpenStreetMap contributors". The SDK does this for you.
+- **Attribution:** every map must show the map data credit. The SDK does this for you.
 - **Not yet:** lane guidance, marker views, raster sources and images.
 
 ## Help and contributing
