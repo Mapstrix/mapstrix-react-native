@@ -1,6 +1,6 @@
 {
   "name": "@mapstrix/react-native-navigation",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Maps and turn-by-turn navigation for React Native on Mapstrix. MapView in the shape of @rnmapbox/maps; navigation with the same props and events as @pawan-pk/react-native-mapbox-navigation.",
   "main": "src/index.tsx",
   "types": "src/index.tsx",

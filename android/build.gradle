@@ -22,5 +22,5 @@ android {
 }
 
 dependencies {
-  implementation 'com.mapstrix:mapstrix-navigation:0.1.0'
+  implementation 'com.mapstrix:mapstrix-navigation:0.1.1'
 }
