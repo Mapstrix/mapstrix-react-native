@@ -25,10 +25,10 @@ follow `@rnmapbox/maps`, so switching is mostly a change of imports and a token.
 ## Install
 
 ```bash
-npm install https://github.com/mapstrix/mapstrix-react-native/releases/download/v0.3.1/mapstrix-react-native-navigation-0.3.1.tgz
+npm install @mapstrix/react-native-navigation
 ```
 
-A release on npm is coming. Then add the plugin to `app.config.js`:
+Then add the plugin to `app.config.js`:
 
 ```js
 plugins: [
