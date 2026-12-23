@@ -20,6 +20,7 @@ follow `@rnmapbox/maps`, so switching is mostly a change of imports and a token.
 - Up to 100 points per route (Mapbox allows 25)
 - `MapView`, `Camera`, `ShapeSource` and layers for your own maps, with offline map areas
 - Built on the native [iOS](https://github.com/Mapstrix/mapstrix-ios) and [Android](https://github.com/Mapstrix/mapstrix-android) SDKs, which are included
+- CarPlay and Android Auto, with `carPlay: true` and `androidAuto: true` in the config plugin
 - An Expo config plugin that does the native setup
 
 ## Install

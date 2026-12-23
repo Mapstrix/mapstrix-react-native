@@ -39,6 +39,7 @@ class MapstrixNavigationView(context: Context, appContext: AppContext) : ExpoVie
 
     val navigationView = NavigationView(context)
     private var startedWith: List<Any?>? = null
+    private var appliedMute: Boolean? = null
 
     init {
         addView(navigationView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
@@ -78,7 +79,11 @@ class MapstrixNavigationView(context: Context, appContext: AppContext) : ExpoVie
 
     /** Called once per batch of prop changes. Starts navigation when the route props are complete or change. */
     fun applyProps() {
-        navigationView.isMuted = mute
+        // Only when the prop changes: the driver may have muted with a button, here or in the car.
+        if (mute != appliedMute) {
+            appliedMute = mute
+            navigationView.isMuted = mute
+        }
         navigationView.showCancelButton = showCancelButton
         distanceUnit?.let { navigationView.distanceUnit = it }
         language?.let { navigationView.language = it }

@@ -1,5 +1,11 @@
 package com.mapstrix.reactnative.navigation
 
+import com.mapstrix.geojson.Point
+import com.mapstrix.navigation.core.CarRoute
+import com.mapstrix.navigation.core.CarRoutes
+import com.mapstrix.navigation.ui.NavigationWaypoint
+import expo.modules.kotlin.exception.Exceptions
+import expo.modules.kotlin.functions.Queues
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import expo.modules.kotlin.records.Field
@@ -12,9 +18,26 @@ class WaypointRecord : Record {
     @Field val separatesLegs: Boolean = true
 }
 
+class CarRouteRecord : Record {
+    @Field val id: String = ""
+    @Field val title: String = ""
+    @Field val subtitle: String? = null
+    @Field val destination: WaypointRecord = WaypointRecord()
+    @Field val waypoints: List<WaypointRecord> = emptyList()
+
+    fun toCarRoute() = CarRoute(id, title, destination.toWaypoint(), subtitle, waypoints.map { it.toWaypoint() })
+}
+
+private fun WaypointRecord.toWaypoint() = NavigationWaypoint(Point.fromLngLat(longitude, latitude), name, separatesLegs)
+
 class MapstrixNavigationModule : Module() {
     override fun definition() = ModuleDefinition {
         Name("MapstrixNavigation")
+
+        AsyncFunction("setCarRoutes") { routes: List<CarRouteRecord> ->
+            val context = appContext.reactContext?.applicationContext ?: throw Exceptions.ReactContextLost()
+            CarRoutes.set(context, routes.map { it.toCarRoute() })
+        }.runOnQueue(Queues.MAIN)
 
         View(MapstrixNavigationView::class) {
             Events("onLocationChange", "onRouteProgressChange", "onError", "onCancelNavigation", "onArrive")

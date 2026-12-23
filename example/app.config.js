@@ -7,5 +7,6 @@ module.exports = {
   userInterfaceStyle: 'automatic',
   android: { package: 'com.mapstrix.navigation.example', edgeToEdgeEnabled: true },
   ios: { bundleIdentifier: 'com.mapstrix.navigation.example', supportsTablet: true },
-  plugins: ['@mapstrix/react-native-navigation'],
+  // MAPSTRIX_CARPLAY=1 adds CarPlay. On a real iPhone that needs Apple's permission for your App ID.
+  plugins: ['@mapstrix/react-native-navigation/scene-lifecycle', ['@mapstrix/react-native-navigation', { carPlay: process.env.MAPSTRIX_CARPLAY === '1' }]],
 };

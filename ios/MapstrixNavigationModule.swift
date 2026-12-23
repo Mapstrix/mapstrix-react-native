@@ -1,3 +1,4 @@
+import CoreLocation
 import ExpoModulesCore
 
 struct WaypointRecord: Record {
@@ -7,9 +8,27 @@ struct WaypointRecord: Record {
   @Field var separatesLegs: Bool = true
 }
 
+struct CarRouteRecord: Record {
+  @Field var id: String = ""
+  @Field var title: String = ""
+  @Field var subtitle: String?
+  @Field var destination: WaypointRecord = WaypointRecord()
+  @Field var waypoints: [WaypointRecord] = []
+
+  var carRoute: CarRoute { CarRoute(id: id, title: title, subtitle: subtitle, destination: destination.stop, waypoints: waypoints.map(\.stop)) }
+}
+
+extension WaypointRecord {
+  var stop: CarRoute.Stop {
+    CarRoute.Stop(coordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude), name: name, separatesLegs: separatesLegs)
+  }
+}
+
 public class MapstrixNavigationModule: Module {
   public func definition() -> ModuleDefinition {
     Name("MapstrixNavigation")
+
+    AsyncFunction("setCarRoutes") { (routes: [CarRouteRecord]) in CarRoutes.all = routes.map(\.carRoute) }.runOnQueue(.main)
 
     View(MapstrixNavigationView.self) {
       Events("onLocationChange", "onRouteProgressChange", "onError", "onCancelNavigation", "onArrive")

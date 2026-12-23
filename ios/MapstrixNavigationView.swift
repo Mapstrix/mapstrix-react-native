@@ -24,6 +24,7 @@ class MapstrixNavigationView: ExpoView, NavigationViewControllerDelegate {
   var baseUrl: String?
 
   private var startedWith: String?
+  private var appliedMute: Bool?
   private var request: URLSessionDataTask?
   private var navigationViewController: NavigationViewController?
   private var routeOptions: RouteOptions?
@@ -36,8 +37,12 @@ class MapstrixNavigationView: ExpoView, NavigationViewControllerDelegate {
   /// Called once per batch of prop changes. Starts navigation when the route props are complete or change.
   func applyProps() {
     NavigationSettings.shared.distanceUnit = distanceUnit == "metric" ? .metric : .imperial
-    navigationViewController?.isMuted = mute
-    if navigationViewController == nil { NavigationSettings.shared.voiceMuted = mute }
+    // Only when the prop changes: the driver may have muted with a button, here or in the car.
+    if mute != appliedMute {
+      appliedMute = mute
+      navigationViewController?.isMuted = mute
+      if navigationViewController == nil { NavigationSettings.shared.voiceMuted = mute }
+    }
     navigationViewController?.showsCancelButton = showCancelButton
 
     guard let origin = startOrigin, origin.count >= 2, let dest = destination, dest.count >= 2 else { return }

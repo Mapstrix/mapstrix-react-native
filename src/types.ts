@@ -13,6 +13,16 @@ export type Waypoint = Coordinate & {
   separatesLegs?: boolean;
 };
 
+/** A trip offered on the car screen (CarPlay and Android Auto). It starts from wherever the driver is. */
+export type CarRoute = {
+  id: string;
+  title: string;
+  /** A second line, such as the distance. */
+  subtitle?: string;
+  destination: Coordinate & { name?: string };
+  waypoints?: Waypoint[];
+};
+
 export type WaypointEvent = Coordinate & {
   /** Waypoint name if given, otherwise its index. */
   name?: string;
