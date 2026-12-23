@@ -44,6 +44,10 @@ export default function App() {
         distanceUnit="imperial"
         showCancelButton
         shouldSimulateRoute
+        showDetourButton
+        showSpeedLimit
+        onSpeedLimitChange={(l) => console.log('[example] speed limit', l.speed, l.unit)}
+        onRoadClosure={(c) => console.log('[example] road closure', c.roads.join(', '), Math.round(c.distance))}
         onRouteProgressChange={(p) => console.log('[example] progress', Math.round(p.distanceRemaining), Math.round(p.durationRemaining))}
         onError={(e) => console.log('[example] error', e.message)}
         onCancelNavigation={() => {

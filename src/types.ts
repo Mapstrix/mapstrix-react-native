@@ -23,6 +23,20 @@ export type CarRoute = {
   waypoints?: Waypoint[];
 };
 
+export type RoadClosure = {
+  description: string;
+  /** The closed roads, as the highway authority names them. */
+  roads: string[];
+  /** Metres to where the closed stretch starts. */
+  distance: number;
+};
+
+export type SpeedLimit = {
+  /** As on the signs, or null where the limit is not known. */
+  speed: number | null;
+  unit: 'mph' | 'km/h';
+};
+
 export type WaypointEvent = Coordinate & {
   /** Waypoint name if given, otherwise its index. */
   name?: string;
@@ -75,7 +89,17 @@ export interface MapstrixNavigationProps {
   /** Overrides the API base URL from the config plugin. */
   baseUrl?: string;
 
+  /** Offer a way round in the road closure warning. Leave it off when the route must be driven as planned. @default false */
+  showDetourButton?: boolean;
+
+  /** Show the speed limit, where it is known. Limits come from map data, which can be out of date: signs always come first. @default false */
+  showSpeedLimit?: boolean;
+
   onLocationChange?: (location: Location) => void;
+  /** The speed limit changed, or stopped being known. Fires with `showSpeedLimit` on or off. */
+  onSpeedLimitChange?: (limit: SpeedLimit) => void;
+  /** A known road closure is close ahead on the route. Fires once for each. */
+  onRoadClosure?: (closure: RoadClosure) => void;
   onRouteProgressChange?: (progress: RouteProgress) => void;
   onError?: (error: MapstrixEvent) => void;
   onCancelNavigation?: (event: MapstrixEvent) => void;

@@ -6,6 +6,7 @@ import com.mapstrix.common.MapstrixOptions
 import com.mapstrix.common.location.Location
 import com.mapstrix.geojson.Point
 import com.mapstrix.navigation.base.trip.model.RouteProgress
+import com.mapstrix.navigation.base.trip.model.UpcomingRoadClosure
 import com.mapstrix.navigation.ui.NavigationView
 import com.mapstrix.navigation.ui.NavigationViewListener
 import com.mapstrix.navigation.ui.NavigationWaypoint
@@ -19,6 +20,8 @@ class MapstrixNavigationView(context: Context, appContext: AppContext) : ExpoVie
 
     private val onLocationChange by EventDispatcher()
     private val onRouteProgressChange by EventDispatcher()
+    private val onRoadClosure by EventDispatcher()
+    private val onSpeedLimitChange by EventDispatcher<Map<String, Any?>>()
     private val onError by EventDispatcher()
     private val onCancelNavigation by EventDispatcher()
     private val onArrive by EventDispatcher()
@@ -32,6 +35,8 @@ class MapstrixNavigationView(context: Context, appContext: AppContext) : ExpoVie
     var distanceUnit: String? = null
     var mute = false
     var showCancelButton = false
+    var showDetourButton = false
+    var showSpeedLimit = false
     var simulate = false
     var travelMode: String? = null
     var accessToken: String? = null
@@ -40,6 +45,7 @@ class MapstrixNavigationView(context: Context, appContext: AppContext) : ExpoVie
     val navigationView = NavigationView(context)
     private var startedWith: List<Any?>? = null
     private var appliedMute: Boolean? = null
+    private var speedLimit: Pair<Int, String?>? = null
 
     init {
         addView(navigationView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
@@ -53,12 +59,28 @@ class MapstrixNavigationView(context: Context, appContext: AppContext) : ExpoVie
                 ),
             )
 
-            override fun onRouteProgressChange(progress: RouteProgress) = onRouteProgressChange(
+            override fun onRouteProgressChange(progress: RouteProgress) {
+                onRouteProgressChange(
+                    mapOf(
+                        "distanceTraveled" to progress.distanceTraveled,
+                        "durationRemaining" to progress.durationRemaining,
+                        "fractionTraveled" to progress.fractionTraveled,
+                        "distanceRemaining" to progress.distanceRemaining,
+                    ),
+                )
+                val limit = progress.currentLegProgress.currentSpeedLimit?.let { l -> l.speed()?.let { it to l.unit() } }
+                if (limit != speedLimit) {
+                    val unit = (limit ?: speedLimit)?.second ?: "mph"
+                    speedLimit = limit
+                    onSpeedLimitChange(mapOf("speed" to limit?.first, "unit" to unit))
+                }
+            }
+
+            override fun onRoadClosureAhead(roadClosure: UpcomingRoadClosure) = onRoadClosure(
                 mapOf(
-                    "distanceTraveled" to progress.distanceTraveled,
-                    "durationRemaining" to progress.durationRemaining,
-                    "fractionTraveled" to progress.fractionTraveled,
-                    "distanceRemaining" to progress.distanceRemaining,
+                    "description" to roadClosure.incident.description().orEmpty(),
+                    "roads" to roadClosure.incident.affectedRoadNames().orEmpty(),
+                    "distance" to roadClosure.distance,
                 ),
             )
 
@@ -85,6 +107,8 @@ class MapstrixNavigationView(context: Context, appContext: AppContext) : ExpoVie
             navigationView.isMuted = mute
         }
         navigationView.showCancelButton = showCancelButton
+        navigationView.showDetourButton = showDetourButton
+        navigationView.showSpeedLimit = showSpeedLimit
         distanceUnit?.let { navigationView.distanceUnit = it }
         language?.let { navigationView.language = it }
         navigationView.simulateRoute = simulate

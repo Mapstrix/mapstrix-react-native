@@ -31,7 +31,7 @@ public class MapstrixNavigationModule: Module {
     AsyncFunction("setCarRoutes") { (routes: [CarRouteRecord]) in CarRoutes.all = routes.map(\.carRoute) }.runOnQueue(.main)
 
     View(MapstrixNavigationView.self) {
-      Events("onLocationChange", "onRouteProgressChange", "onError", "onCancelNavigation", "onArrive")
+      Events("onLocationChange", "onRouteProgressChange", "onRoadClosure", "onSpeedLimitChange", "onError", "onCancelNavigation", "onArrive")
 
       // [longitude, latitude], as the pawan-pk native component takes it.
       Prop("startOrigin") { (view: MapstrixNavigationView, value: [Double]?) in view.startOrigin = value }
@@ -43,6 +43,8 @@ public class MapstrixNavigationModule: Module {
       Prop("distanceUnit") { (view: MapstrixNavigationView, value: String?) in view.distanceUnit = value }
       Prop("mute") { (view: MapstrixNavigationView, value: Bool?) in view.mute = value ?? false }
       Prop("showCancelButton") { (view: MapstrixNavigationView, value: Bool?) in view.showCancelButton = value ?? false }
+      Prop("showDetourButton") { (view: MapstrixNavigationView, value: Bool?) in view.showDetourButton = value ?? false }
+      Prop("showSpeedLimit") { (view: MapstrixNavigationView, value: Bool?) in view.showSpeedLimit = value ?? false }
       Prop("shouldSimulateRoute") { (view: MapstrixNavigationView, value: Bool?) in view.simulate = value ?? false }
       Prop("travelMode") { (view: MapstrixNavigationView, value: String?) in view.travelMode = value }
       Prop("accessToken") { (view: MapstrixNavigationView, value: String?) in view.accessToken = value }

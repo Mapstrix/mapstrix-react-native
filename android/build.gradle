@@ -22,9 +22,9 @@ android {
 }
 
 dependencies {
-  implementation 'com.mapstrix:mapstrix-navigation:0.2.0'
+  implementation 'com.mapstrix:mapstrix-navigation:0.3.0'
   // The config plugin's `androidAuto: true` sets this. Left out otherwise: its manifest makes the app a car app.
   if (rootProject.findProperty('mapstrix.androidAuto') == 'true') {
-    implementation 'com.mapstrix:mapstrix-android-auto:0.2.0'
+    implementation 'com.mapstrix:mapstrix-android-auto:0.3.0'
   }
 }

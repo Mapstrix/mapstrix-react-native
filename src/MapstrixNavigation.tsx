@@ -3,17 +3,19 @@ import * as React from 'react';
 import { PermissionsAndroid, Platform, StyleSheet, Text, View } from 'react-native';
 import type { NativeSyntheticEvent, Permission } from 'react-native';
 
-import type { Location, MapstrixEvent, MapstrixNavigationProps, RouteProgress, WaypointEvent } from './types';
+import type { Location, MapstrixEvent, MapstrixNavigationProps, RoadClosure, RouteProgress, SpeedLimit, WaypointEvent } from './types';
 
 type NativeProps = Omit<
   MapstrixNavigationProps,
-  'startOrigin' | 'destination' | 'onLocationChange' | 'onRouteProgressChange' | 'onError' | 'onCancelNavigation' | 'onArrive'
+  'startOrigin' | 'destination' | 'onLocationChange' | 'onRouteProgressChange' | 'onRoadClosure' | 'onSpeedLimitChange' | 'onError' | 'onCancelNavigation' | 'onArrive'
 > & {
   startOrigin: [number, number];
   destination: [number, number];
   destinationTitle?: string;
   onLocationChange?: (event: NativeSyntheticEvent<Location>) => void;
   onRouteProgressChange?: (event: NativeSyntheticEvent<RouteProgress>) => void;
+  onRoadClosure?: (event: NativeSyntheticEvent<RoadClosure>) => void;
+  onSpeedLimitChange?: (event: NativeSyntheticEvent<SpeedLimit>) => void;
   onError?: (event: NativeSyntheticEvent<MapstrixEvent>) => void;
   onCancelNavigation?: (event: NativeSyntheticEvent<MapstrixEvent>) => void;
   onArrive?: (event: NativeSyntheticEvent<WaypointEvent>) => void;
@@ -76,6 +78,8 @@ export default function MapstrixNavigation(props: MapstrixNavigationProps) {
     onArrive,
     onLocationChange,
     onRouteProgressChange,
+    onRoadClosure,
+    onSpeedLimitChange,
     onCancelNavigation,
     ...rest
   } = props;
@@ -91,6 +95,8 @@ export default function MapstrixNavigation(props: MapstrixNavigationProps) {
         destinationTitle={destination.title}
         onLocationChange={(e) => onLocationChange?.(e.nativeEvent)}
         onRouteProgressChange={(e) => onRouteProgressChange?.(e.nativeEvent)}
+        onRoadClosure={(e) => onRoadClosure?.(e.nativeEvent)}
+        onSpeedLimitChange={(e) => onSpeedLimitChange?.(e.nativeEvent)}
         onError={(e) => onError?.(e.nativeEvent)}
         onArrive={(e) => onArrive?.(e.nativeEvent)}
         onCancelNavigation={(e) => onCancelNavigation?.(e.nativeEvent)}

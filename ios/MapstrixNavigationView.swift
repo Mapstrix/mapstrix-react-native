@@ -5,6 +5,8 @@ import UIKit
 class MapstrixNavigationView: ExpoView, NavigationViewControllerDelegate {
   let onLocationChange = EventDispatcher()
   let onRouteProgressChange = EventDispatcher()
+  let onRoadClosure = EventDispatcher()
+  let onSpeedLimitChange = EventDispatcher()
   let onError = EventDispatcher()
   let onCancelNavigation = EventDispatcher()
   let onArrive = EventDispatcher()
@@ -18,6 +20,8 @@ class MapstrixNavigationView: ExpoView, NavigationViewControllerDelegate {
   var distanceUnit: String?
   var mute = false
   var showCancelButton = false
+  var showDetourButton = false
+  var showSpeedLimit = false
   var simulate = false
   var travelMode: String?
   var accessToken: String?
@@ -25,6 +29,7 @@ class MapstrixNavigationView: ExpoView, NavigationViewControllerDelegate {
 
   private var startedWith: String?
   private var appliedMute: Bool?
+  private var speedLimit: Measurement<UnitSpeed>?
   private var request: URLSessionDataTask?
   private var navigationViewController: NavigationViewController?
   private var routeOptions: RouteOptions?
@@ -44,6 +49,8 @@ class MapstrixNavigationView: ExpoView, NavigationViewControllerDelegate {
       if navigationViewController == nil { NavigationSettings.shared.voiceMuted = mute }
     }
     navigationViewController?.showsCancelButton = showCancelButton
+    navigationViewController?.showsDetourButton = showDetourButton
+    navigationViewController?.showsSpeedLimits = showSpeedLimit
 
     guard let origin = startOrigin, origin.count >= 2, let dest = destination, dest.count >= 2 else { return }
     let key = "\(origin)|\(dest)|\(destinationTitle ?? "")|\(waypoints.map { "\($0.latitude),\($0.longitude),\($0.name ?? ""),\($0.separatesLegs)" })|\(String(describing: separateLegs))|\(simulate)|\(language ?? "")|\(travelMode ?? "")"
@@ -89,6 +96,8 @@ class MapstrixNavigationView: ExpoView, NavigationViewControllerDelegate {
                                       navigationOptions: NavigationOptions(simulationMode: simulate ? .always : .never))
     vc.delegate = self
     vc.showsCancelButton = showCancelButton
+    vc.showsDetourButton = showDetourButton
+    vc.showsSpeedLimits = showSpeedLimit
     vc.isMuted = mute
     navigationViewController = vc
     attach(vc)
@@ -142,6 +151,20 @@ class MapstrixNavigationView: ExpoView, NavigationViewControllerDelegate {
       "durationRemaining": progress.durationRemaining,
       "fractionTraveled": progress.fractionTraveled,
       "distanceRemaining": progress.distanceRemaining,
+    ])
+    let limit = progress.currentLegProgress.currentSpeedLimit.flatMap { $0.value.isFinite ? $0 : nil }
+    if limit != speedLimit {
+      let unit = (limit ?? speedLimit)?.unit == .kilometersPerHour ? "km/h" : "mph"
+      speedLimit = limit
+      onSpeedLimitChange(["speed": limit.map { Int($0.value.rounded()) } as Any? ?? NSNull(), "unit": unit])
+    }
+  }
+
+  func navigationViewController(_ vc: NavigationViewController, didApproach roadClosure: UpcomingRoadClosure) {
+    onRoadClosure([
+      "description": roadClosure.incident.description,
+      "roads": roadClosure.incident.affectedRoadNames ?? [],
+      "distance": roadClosure.distance,
     ])
   }
 
